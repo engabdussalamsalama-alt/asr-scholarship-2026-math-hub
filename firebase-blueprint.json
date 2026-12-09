@@ -1,0 +1,455 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Registered Class 5 student profile for ASR Academy Scholarship 2026 Math Hub.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "mobile": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 11,
+          "pattern": "^01[3-9][0-9]{8}$"
+        },
+        "school": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "district": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "guardianConsent": {
+          "type": "boolean"
+        },
+        "class6Interest": {
+          "type": "boolean"
+        },
+        "pinHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "recoveryKey": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "mobileOwner": {
+          "type": "string",
+          "enum": ["guardian", "self"],
+          "maxLength": 20
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "mobile",
+        "school",
+        "district",
+        "guardianConsent",
+        "class6Interest",
+        "pinHash",
+        "recoveryKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecoveryAccount": {
+      "title": "RecoveryAccount",
+      "description": "Cross-device non-PII progress sync keyed by SHA-256 hash of mobile and 4 to 6-digit PIN.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "masteredIds": {
+          "type": "array"
+        },
+        "bookmarkedIds": {
+          "type": "array"
+        },
+        "notesMap": {
+          "type": "object"
+        },
+        "attemptCount": {
+          "type": "number"
+        },
+        "bestPercent": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "displayName",
+        "masteredIds",
+        "bookmarkedIds",
+        "notesMap",
+        "attemptCount",
+        "bestPercent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Completed exam or practice attempt score breakdown for student analytics and teacher review.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "studentMobile": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 11,
+          "pattern": "^01[3-9][0-9]{8}$"
+        },
+        "examMode": {
+          "type": "string",
+          "enum": [
+            "full_mock",
+            "section_mcq",
+            "section_fill",
+            "section_short",
+            "section_creative",
+            "chapter_practice",
+            "wrong_revision"
+          ],
+          "maxLength": 40
+        },
+        "examTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "chapterId": {
+          "type": "number"
+        },
+        "totalMarks": {
+          "type": "number"
+        },
+        "obtainedMarks": {
+          "type": "number"
+        },
+        "percentage": {
+          "type": "number"
+        },
+        "grade": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "correctCount": {
+          "type": "number"
+        },
+        "partialCount": {
+          "type": "number"
+        },
+        "wrongCount": {
+          "type": "number"
+        },
+        "unansweredCount": {
+          "type": "number"
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "sectionScores": {
+          "type": "object"
+        },
+        "chapterScores": {
+          "type": "object"
+        },
+        "wrongQuestionIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "recoveryKey": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "uid",
+        "studentName",
+        "studentMobile",
+        "examMode",
+        "examTitle",
+        "chapterId",
+        "totalMarks",
+        "obtainedMarks",
+        "percentage",
+        "grade",
+        "correctCount",
+        "partialCount",
+        "wrongCount",
+        "unansweredCount",
+        "durationSeconds",
+        "sectionScores",
+        "chapterScores",
+        "wrongQuestionIds",
+        "createdAt"
+      ]
+    },
+    "PublicConfig": {
+      "title": "PublicConfig",
+      "description": "ASR Academy public links and official exam pattern configuration.",
+      "type": "object",
+      "properties": {
+        "appUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "facebookPages": {
+          "type": "array"
+        },
+        "youtubeChannels": {
+          "type": "array"
+        },
+        "class6WhatsappLink": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "class6FacebookGroupLink": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "examPattern": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "appUrl",
+        "facebookPages",
+        "youtubeChannels",
+        "class6WhatsappLink",
+        "class6FacebookGroupLink",
+        "examPattern",
+        "updatedAt"
+      ]
+    },
+    "TeacherAccess": {
+      "title": "TeacherAccess",
+      "description": "Authorized teacher Google email allowlist.",
+      "type": "object",
+      "properties": {
+        "teacherEmails": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "teacherEmails",
+        "updatedAt"
+      ]
+    },
+    "Notebook": {
+      "title": "Notebook",
+      "description": "Student handwritten notebook submission and student-visible approved marks/feedback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentMobile": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^01[3-9][0-9]{8}$" },
+        "recoveryKey": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "recipientType": { "type": "string", "enum": ["guardian", "self"], "maxLength": 20 },
+        "examTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["new", "ai_evaluated", "teacher_approved"], "maxLength": 30 },
+        "pageCount": { "type": "number" },
+        "pageSummaries": { "type": "array" },
+        "totalMaxMarks": { "type": "number" },
+        "isTeacherApproved": { "type": "boolean" },
+        "isProvisionalAiReturned": { "type": "boolean" },
+        "approvedMarks": { "type": "number" },
+        "approvedFeedbackForStudent": { "type": "string", "maxLength": 4000 },
+        "approvedAnnotations": { "type": "array" },
+        "approvedItemSummaries": { "type": "array" },
+        "approvedWrongQuestionIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "studentUid", "studentMobile", "recoveryKey", "studentName", "recipientType",
+        "examTitle", "status", "pageCount", "pageSummaries", "totalMaxMarks",
+        "isTeacherApproved", "isProvisionalAiReturned", "approvedMarks",
+        "approvedFeedbackForStudent", "approvedAnnotations", "approvedItemSummaries",
+        "approvedWrongQuestionIds", "createdAt", "updatedAt"
+      ]
+    },
+    "NotebookPage": {
+      "title": "NotebookPage",
+      "description": "Original handwritten image page belonging to a notebook submission.",
+      "type": "object",
+      "properties": {
+        "pageId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pageNumber": { "type": "number" },
+        "questionRefs": { "type": "array" },
+        "imageDataUrl": { "type": "string", "maxLength": 800000 },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pageId", "pageNumber", "questionRefs", "imageDataUrl", "width", "height", "createdAt"]
+    },
+    "TeacherNotebookReview": {
+      "title": "TeacherNotebookReview",
+      "description": "Teacher-only AI proposal, verification decisions, calibration pre-marks, and 3 drafted messages.",
+      "type": "object",
+      "properties": {
+        "notebookId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "items": { "type": "array" },
+        "aiTotalMarks": { "type": "number" },
+        "finalTotalMarks": { "type": "number" },
+        "totalMaxMarks": { "type": "number" },
+        "strengths": { "type": "array" },
+        "improvements": { "type": "array" },
+        "outOfBoundsWarnings": { "type": "array" },
+        "detectedPageMappings": { "type": "array" },
+        "decisionLog": { "type": "array" },
+        "teacherSummaryMsg": { "type": "string", "maxLength": 4000 },
+        "studentFeedbackMsg": { "type": "string", "maxLength": 4000 },
+        "guardianMessageMsg": { "type": "string", "maxLength": 4000 },
+        "whatsappSent": { "type": "boolean" },
+        "whatsappSentAtIso": { "type": "string", "maxLength": 50 },
+        "teacherPreMarks": { "type": "object" },
+        "approvedBy": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "notebookId", "items", "aiTotalMarks", "finalTotalMarks", "totalMaxMarks",
+        "strengths", "improvements", "outOfBoundsWarnings", "detectedPageMappings",
+        "decisionLog", "teacherSummaryMsg", "studentFeedbackMsg", "guardianMessageMsg",
+        "whatsappSent", "approvedBy", "updatedAt"
+      ]
+    },
+    "TeacherRule": {
+      "title": "TeacherRule",
+      "description": "Teacher-only permanent grading instruction bank rule.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "questionRef": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "ruleText": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "questionRef", "ruleText", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "GradingConfig": {
+      "title": "GradingConfig",
+      "description": "Teacher-only AI grading policy and auto-return settings.",
+      "type": "object",
+      "properties": {
+        "answerOnlyRule": { "type": "string", "enum": ["full", "partial"], "maxLength": 20 },
+        "unitDeduction": { "type": "string", "enum": ["none", "half", "one"], "maxLength": 20 },
+        "carryForwardCredit": { "type": "boolean" },
+        "allowUnapprovedReturn": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["answerOnlyRule", "unitDeduction", "carryForwardCredit", "allowUnapprovedReturn", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/students/{uid}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Private student registration profile indexed by Firebase Auth UID."
+    },
+    "/recoveryAccounts/{recoveryKey}": {
+      "schema": { "$ref": "#/entities/RecoveryAccount" },
+      "description": "Non-PII progress sync keyed by SHA-256 hash of mobile + 4 to 6-digit PIN."
+    },
+    "/examResults/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Submitted exam and practice scores."
+    },
+    "/appSettings/publicConfig": {
+      "schema": { "$ref": "#/entities/PublicConfig" },
+      "description": "Public academy social links and official exam pattern."
+    },
+    "/appSettings/teacherAccess": {
+      "schema": { "$ref": "#/entities/TeacherAccess" },
+      "description": "Teacher Google email allowlist."
+    },
+    "/appSettings/gradingConfig": {
+      "schema": { "$ref": "#/entities/GradingConfig" },
+      "description": "Teacher-only AI grading policy and unapproved-return setting."
+    },
+    "/notebooks/{notebookId}": {
+      "schema": { "$ref": "#/entities/Notebook" },
+      "description": "Handwritten notebook submission and student-visible approved result."
+    },
+    "/notebooks/{notebookId}/pages/{pageId}": {
+      "schema": { "$ref": "#/entities/NotebookPage" },
+      "description": "Original handwritten notebook page photo."
+    },
+    "/notebooks/{notebookId}/teacherPrivate/{docId}": {
+      "schema": { "$ref": "#/entities/TeacherNotebookReview" },
+      "description": "Teacher-only AI evaluation, verification decisions, calibration, and drafted messages."
+    },
+    "/teacherRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/TeacherRule" },
+      "description": "Teacher-only permanent grading instruction bank."
+    }
+  }
+}

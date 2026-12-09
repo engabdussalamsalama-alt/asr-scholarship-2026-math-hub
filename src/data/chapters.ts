@@ -1,0 +1,98 @@
+import { ChapterInfo } from '../types';
+
+export const CHAPTERS: ChapterInfo[] = [
+  {
+    id: 1,
+    name: 'অধ্যায় ১: গুণ ও ভাগ',
+    shortName: 'গুণ ও ভাগ',
+    description: 'বড় সংখ্যার সহজ গুণ, ভাগ ও গুণ্য-গুণক-গুণফলের সম্পর্ক',
+    gradientClass: 'from-rose-500 to-pink-600',
+    accentHex: '#e11d48',
+    badgeTextClass: 'text-rose-700 dark:text-rose-300',
+  },
+  {
+    id: 2,
+    name: 'অধ্যায় ২: গাণিতিক বাক্য',
+    shortName: 'গাণিতিক বাক্য',
+    description: 'খোলা বাক্য, অক্ষর প্রতীক ও সত্য-মিথ্যা গাণিতিক বাক্য',
+    gradientClass: 'from-orange-500 to-amber-600',
+    accentHex: '#ea580c',
+    badgeTextClass: 'text-orange-700 dark:text-orange-300',
+  },
+  {
+    id: 3,
+    name: 'অধ্যায় ৩: গুণিতক ও গুণনীয়ক',
+    shortName: 'গুণিতক ও গুণনীয়ক',
+    description: 'মৌলিক সংখ্যা, গ.সা.গু ও ল.সা.গু নির্ণয় ও বাস্তব সমস্যা',
+    gradientClass: 'from-amber-500 to-yellow-600',
+    accentHex: '#d97706',
+    badgeTextClass: 'text-amber-700 dark:text-amber-300',
+  },
+  {
+    id: 4,
+    name: 'অধ্যায় ৪: সাধারণ ভগ্নাংশ',
+    shortName: 'সাধারণ ভগ্নাংশ',
+    description: 'প্রকৃত, অপ্রকৃত, সমতুল ভগ্নাংশ ও সমহর করে যোগ-বিয়োগ',
+    gradientClass: 'from-emerald-500 to-teal-600',
+    accentHex: '#059669',
+    badgeTextClass: 'text-emerald-700 dark:text-emerald-300',
+  },
+  {
+    id: 5,
+    name: 'অধ্যায় ৫: দশমিক ভগ্নাংশ',
+    shortName: 'দশমিক ভগ্নাংশ',
+    description: 'দশমিকের যোগ-বিয়োগ, ১০ দিয়ে গুণ-ভাগ ও শতকে প্রকাশ',
+    gradientClass: 'from-teal-500 to-cyan-600',
+    accentHex: '#0d9488',
+    badgeTextClass: 'text-teal-700 dark:text-teal-300',
+  },
+  {
+    id: 6,
+    name: 'অধ্যায় ৬: শতকরা',
+    shortName: 'শতকরা',
+    description: 'শতকরা হিসাব, ছাড়, লাভ-ক্ষতি ও ভগ্নাংশে রূপান্তর',
+    gradientClass: 'from-sky-500 to-blue-600',
+    accentHex: '#0284c7',
+    badgeTextClass: 'text-sky-700 dark:text-sky-300',
+  },
+  {
+    id: 7,
+    name: 'অধ্যায় ৭: গড়',
+    shortName: 'গড়',
+    description: 'রাশির যোগফল ও সংখ্যা ব্যবহার করে গড় নির্ণয়',
+    gradientClass: 'from-blue-500 to-indigo-600',
+    accentHex: '#2563eb',
+    badgeTextClass: 'text-blue-700 dark:text-blue-300',
+  },
+  {
+    id: 8,
+    name: 'অধ্যায় ৮: পরিমাপ',
+    shortName: 'পরিমাপ',
+    description: 'দৈর্ঘ্য, ভর, ধারণক্ষমতা, সময় ও ক্ষেত্রফল পরিমাপ',
+    gradientClass: 'from-indigo-500 to-violet-600',
+    accentHex: '#4f46e5',
+    badgeTextClass: 'text-indigo-700 dark:text-indigo-300',
+  },
+  {
+    id: 9,
+    name: 'অধ্যায় ৯: জ্যামিতি',
+    shortName: 'জ্যামিতি',
+    description: 'আয়ত, বর্গ, ত্রিভুজ, সামান্তরিক, বৃত্ত ও কোণ পরিমাপ',
+    gradientClass: 'from-purple-500 to-fuchsia-600',
+    accentHex: '#9333ea',
+    badgeTextClass: 'text-purple-700 dark:text-purple-300',
+  },
+  {
+    id: 10,
+    name: 'অধ্যায় ১০: উপাত্ত বিন্যস্তকরণ',
+    shortName: 'উপাত্ত বিন্যস্তকরণ',
+    description: 'শ্রেণি ব্যবধান, পরিসর, আয়তলেখ ও পাই চার্ট বিশ্লেষণ',
+    gradientClass: 'from-fuchsia-500 to-rose-600',
+    accentHex: '#c026d3',
+    badgeTextClass: 'text-fuchsia-700 dark:text-fuchsia-300',
+  },
+];
+
+export const CHAPTER_MAP: Record<number, ChapterInfo> = Object.fromEntries(
+  CHAPTERS.map((c) => [c.id, c])
+);

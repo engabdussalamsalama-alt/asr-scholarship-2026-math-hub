@@ -1,0 +1,270 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------------------------------------------------------
+    // Global Helpers
+    // ---------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidHexHash(val) {
+      return val is string && val.size() == 64 && val.matches('^[a-f0-9]{64}$');
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function hasVerifiedEmail() {
+      return isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+
+    function isPrimaryTeacher() {
+      return hasVerifiedEmail()
+        && request.auth.token.email == 'engabdussalam.salama@gmail.com';
+    }
+
+    function isAllowlistedTeacher() {
+      return hasVerifiedEmail()
+        && exists(/databases/$(database)/documents/appSettings/teacherAccess)
+        && get(/databases/$(database)/documents/appSettings/teacherAccess).data.teacherEmails is list
+        && request.auth.token.email in get(/databases/$(database)/documents/appSettings/teacherAccess).data.teacherEmails;
+    }
+
+    function isTeacher() {
+      return isPrimaryTeacher() || isAllowlistedTeacher();
+    }
+
+    // ---------------------------------------------------------
+    // Validation Blueprints
+    // ---------------------------------------------------------
+    function isValidStudent(data) {
+      return data.keys().hasAll([
+          'uid', 'name', 'mobile', 'school', 'district',
+          'guardianConsent', 'class6Interest', 'pinHash',
+          'recoveryKey', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'name', 'mobile', 'school', 'district',
+          'guardianConsent', 'class6Interest', 'pinHash',
+          'recoveryKey', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 80
+        && data.mobile is string && data.mobile.size() == 11 && data.mobile.matches('^01[3-9][0-9]{8}$')
+        && data.school is string && data.school.size() <= 120
+        && data.district is string && data.district.size() <= 60
+        && data.guardianConsent is bool && data.guardianConsent == true
+        && data.class6Interest is bool
+        && isValidHexHash(data.pinHash)
+        && isValidHexHash(data.recoveryKey)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRecoveryAccount(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'displayName', 'masteredIds', 'bookmarkedIds',
+          'notesMap', 'attemptCount', 'bestPercent', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'displayName', 'masteredIds', 'bookmarkedIds',
+          'notesMap', 'attemptCount', 'bestPercent', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerUid)
+        && data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 80
+        && data.masteredIds is list && data.masteredIds.size() <= 200
+        && (data.masteredIds.size() == 0 || (data.masteredIds[0] is string && data.masteredIds[0].size() <= 40))
+        && data.bookmarkedIds is list && data.bookmarkedIds.size() <= 200
+        && (data.bookmarkedIds.size() == 0 || (data.bookmarkedIds[0] is string && data.bookmarkedIds[0].size() <= 40))
+        && data.notesMap is map && data.notesMap.size() <= 200
+        && data.attemptCount is number && data.attemptCount >= 0 && data.attemptCount <= 10000
+        && data.bestPercent is number && data.bestPercent >= 0 && data.bestPercent <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExamResult(data) {
+      return data.keys().hasAll([
+          'uid', 'studentName', 'studentMobile', 'examMode', 'examTitle',
+          'chapterId', 'totalMarks', 'obtainedMarks', 'percentage', 'grade',
+          'correctCount', 'partialCount', 'wrongCount', 'unansweredCount',
+          'durationSeconds', 'sectionScores', 'chapterScores', 'wrongQuestionIds',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'studentName', 'studentMobile', 'examMode', 'examTitle',
+          'chapterId', 'totalMarks', 'obtainedMarks', 'percentage', 'grade',
+          'correctCount', 'partialCount', 'wrongCount', 'unansweredCount',
+          'durationSeconds', 'sectionScores', 'chapterScores', 'wrongQuestionIds',
+          'createdAt'
+        ])
+        && isValidId(data.uid)
+        && data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 80
+        && data.studentMobile is string && data.studentMobile.size() == 11 && data.studentMobile.matches('^01[3-9][0-9]{8}$')
+        && data.examMode is string && data.examMode in [
+          'full_mock', 'section_mcq', 'section_fill', 'section_short',
+          'section_creative', 'chapter_practice', 'wrong_revision'
+        ]
+        && data.examTitle is string && data.examTitle.size() >= 1 && data.examTitle.size() <= 120
+        && data.chapterId is number && data.chapterId >= 0 && data.chapterId <= 10
+        && data.totalMarks is number && data.totalMarks >= 0 && data.totalMarks <= 1000
+        && data.obtainedMarks is number && data.obtainedMarks >= -100 && data.obtainedMarks <= 1000
+        && data.percentage is number && data.percentage >= 0 && data.percentage <= 100
+        && data.grade is string && data.grade.size() >= 1 && data.grade.size() <= 30
+        && data.correctCount is number && data.correctCount >= 0 && data.correctCount <= 200
+        && data.partialCount is number && data.partialCount >= 0 && data.partialCount <= 200
+        && data.wrongCount is number && data.wrongCount >= 0 && data.wrongCount <= 200
+        && data.unansweredCount is number && data.unansweredCount >= 0 && data.unansweredCount <= 200
+        && data.durationSeconds is number && data.durationSeconds >= 0 && data.durationSeconds <= 36000
+        && data.sectionScores is map && data.sectionScores.size() <= 10
+        && data.chapterScores is map && data.chapterScores.size() <= 15
+        && data.wrongQuestionIds is list && data.wrongQuestionIds.size() <= 200
+        && (data.wrongQuestionIds.size() == 0 || (data.wrongQuestionIds[0] is string && data.wrongQuestionIds[0].size() <= 40))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPublicConfig(data) {
+      return data.keys().hasAll([
+          'appUrl', 'facebookPages', 'youtubeChannels',
+          'class6WhatsappLink', 'class6FacebookGroupLink',
+          'examPattern', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'appUrl', 'facebookPages', 'youtubeChannels',
+          'class6WhatsappLink', 'class6FacebookGroupLink',
+          'examPattern', 'updatedAt'
+        ])
+        && data.appUrl is string && data.appUrl.size() <= 300
+        && data.facebookPages is list && data.facebookPages.size() <= 4
+        && data.youtubeChannels is list && data.youtubeChannels.size() <= 4
+        && data.class6WhatsappLink is string && data.class6WhatsappLink.size() <= 300
+        && data.class6FacebookGroupLink is string && data.class6FacebookGroupLink.size() <= 300
+        && data.examPattern is map && data.examPattern.size() <= 20
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTeacherAccess(data) {
+      return data.keys().hasAll(['teacherEmails', 'updatedAt'])
+        && data.keys().hasOnly(['teacherEmails', 'updatedAt'])
+        && data.teacherEmails is list
+        && data.teacherEmails.size() >= 1
+        && data.teacherEmails.size() <= 5
+        && data.teacherEmails[0] is string
+        && data.teacherEmails[0].size() <= 120
+        && data.updatedAt is timestamp;
+    }
+
+    // ---------------------------------------------------------
+    // Collection Match Blocks
+    // ---------------------------------------------------------
+    match /test/connection {
+      allow get: if true;
+    }
+
+    match /students/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isTeacher());
+      allow list: if isTeacher();
+      allow create: if isValidId(uid)
+        && isOwner(uid)
+        && isValidStudent(incoming())
+        && incoming().uid == uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(uid)
+        && isValidStudent(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().createdAt == existing().createdAt
+        && (
+          isTeacher()
+          || (
+            isOwner(uid)
+            && incoming().uid == existing().uid
+            && incoming().mobile == existing().mobile
+            && incoming().guardianConsent == existing().guardianConsent
+            && incoming().pinHash == existing().pinHash
+            && incoming().recoveryKey == existing().recoveryKey
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'school', 'district', 'class6Interest', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(uid) && isTeacher();
+    }
+
+    match /recoveryAccounts/{recoveryKey} {
+      allow get: if isSignedIn() && isValidHexHash(recoveryKey);
+      allow list: if false;
+      allow create: if isSignedIn()
+        && isValidHexHash(recoveryKey)
+        && isValidRecoveryAccount(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidHexHash(recoveryKey)
+        && isValidRecoveryAccount(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'ownerUid', 'displayName', 'masteredIds', 'bookmarkedIds',
+          'notesMap', 'attemptCount', 'bestPercent', 'updatedAt'
+        ]);
+      allow delete: if isValidHexHash(recoveryKey) && isTeacher();
+    }
+
+    match /examResults/{resultId} {
+      allow get: if isSignedIn() && isValidId(resultId)
+        && (existing().uid == request.auth.uid || isTeacher());
+      allow list: if isSignedIn()
+        && (existing().uid == request.auth.uid || isTeacher());
+      allow create: if isSignedIn()
+        && isValidId(resultId)
+        && isValidExamResult(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(resultId) && isTeacher();
+    }
+
+    match /appSettings/publicConfig {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isTeacher()
+        && isValidPublicConfig(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /appSettings/teacherAccess {
+      allow get: if isTeacher();
+      allow list: if false;
+      allow create, update: if isTeacher()
+        && isValidTeacherAccess(incoming())
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+  }
+}

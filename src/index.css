@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --accent: #0f766e;
+    --accent-strong: #0d5c55;
+    --accent-soft: #ccfbf1;
+    --accent-soft-text: #115e59;
+    --accent-contrast: #ffffff;
+    --accent-ring: rgba(15, 118, 110, 0.35);
+    --surface-canvas: #f8fafc;
+    --surface-card: #ffffff;
+    --font-bengali: 'Kalpurush', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  }
+
+  .dark {
+    --surface-canvas: #020617;
+    --surface-card: #0f172a;
+  }
+
+  html {
+    font-family: var(--font-bengali);
+    font-size: clamp(15px, 1.05vw + 11px, 18px);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-bengali);
+    font-weight: 400;
+    line-height: 1.65;
+    min-height: 100dvh;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom vertical fraction rendering for clean elementary math readability */
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.18em;
+  line-height: 1.05;
+  font-weight: 600;
+}
+
+.math-frac-num {
+  padding: 0 0.2em 0.08em;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.math-frac-den {
+  padding: 0.08em 0.2em 0;
+}
+
+/* Touch-friendly minimum target utility */
+.tap-target {
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-only-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+  }
+}

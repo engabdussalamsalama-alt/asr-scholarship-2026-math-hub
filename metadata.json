@@ -1,0 +1,6 @@
+{
+  "name": "ASR বৃত্তি পরীক্ষা ২০২৬ – গণিত লার্নিং হাব",
+  "description": "এ এস আর একাডেমি (ASR Academy) কর্তৃক পঞ্চম শ্রেণির প্রাথমিক বৃত্তি পরীক্ষা ২০২৬-এর গণিত অনুশীলন, পূর্ণাঙ্গ পরীক্ষা, ভুল সংশোধন ও ফলাফল বিশ্লেষণ হাব।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
